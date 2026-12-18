@@ -1,0 +1,15 @@
+# edos-target 네임스페이스 전체에 적용되는 리소스 총량 제한 (EDoS 방어 기본 정책)
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: edos-target-quota
+  namespace: edos-target
+spec:
+  hard:
+    pods: "20"
+    requests.cpu: "4"
+    requests.memory: 4Gi
+    limits.cpu: "8"
+    limits.memory: 8Gi
+    count/deployments.apps: "10"
+    count/horizontalpodautoscalers.autoscaling: "5"

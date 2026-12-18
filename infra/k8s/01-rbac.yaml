@@ -1,0 +1,52 @@
+# 백엔드가 쿠버네티스 API를 호출할 때 사용하는 ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: edos-monitor
+  namespace: edos-system
+---
+# Pod, Deployment, HPA, Node 등을 조회·감시·패치할 수 있는 ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: edos-monitor-role
+rules:
+  - apiGroups: [""]
+    resources:
+      - pods
+      - nodes
+      - namespaces
+      - resourcequotas
+      - limitranges
+      - services
+      - endpoints
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - replicasets
+      - statefulsets
+      - daemonsets
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["autoscaling"]
+    resources:
+      - horizontalpodautoscalers
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources:
+      - pods
+      - nodes
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: edos-monitor-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edos-monitor-role
+subjects:
+  - kind: ServiceAccount
+    name: edos-monitor
+    namespace: edos-system

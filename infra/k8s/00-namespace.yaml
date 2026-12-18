@@ -1,0 +1,16 @@
+# edos-system : 방어 플랫폼 자체가 실행되는 네임스페이스
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: edos-system
+  labels:
+    app.kubernetes.io/part-of: edos
+---
+# edos-target : EDoS 공격으로부터 보호할 대상 워크로드 네임스페이스
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: edos-target
+  labels:
+    app.kubernetes.io/part-of: edos
+    edos.io/monitored: "true"
